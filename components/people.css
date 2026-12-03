@@ -1,6 +1,6 @@
 .PeoplePage {
   width: 100%;
-  background-color: #1C1B1F;
+  background-color: #1c1b1f;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -16,8 +16,8 @@
 }
 
 .PeoplePageTitle {
-  color: #FFFFFF;
-  font-family: 'Montserrat';
+  color: #ffffff;
+  font-family: var(--font-montserrat);
   font-size: 40px;
   font-weight: 900;
   margin: 0;
@@ -26,7 +26,7 @@
 }
 
 .PeoplePageText {
-  color: #FFFFFF;
+  color: #ffffff;
   font-size: 20px;
   text-align: center;
 }
@@ -40,10 +40,6 @@
   width: 80%;
   padding: 0;
   max-width: 800px;
-}
-
-.PersonLink {
-  text-decoration: none;
 }
 
 .Person {
@@ -61,7 +57,7 @@
 }
 
 .PersonName {
-  color: #FFFFFF;
+  color: #ffffff;
   font-size: 20px;
   text-align: center;
   margin-top: 10px;
@@ -71,7 +67,7 @@
 .PersonTitle {
   font-weight: 700;
   font-size: 11px;
-  color: #ABABAB;
+  color: #ababab;
   text-align: center;
   margin-top: 4px;
   text-transform: uppercase;
@@ -84,7 +80,7 @@
   }
 
   .PeoplePageText {
-    color: #FFFFFF;
+    color: #ffffff;
     font-size: 18px;
   }
 }

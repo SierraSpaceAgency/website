@@ -1,14 +1,30 @@
 # Sierra Space Agency
 
-![](https://raw.githubusercontent.com/SierraSpaceAgency/ssa-front/master/public/ssa-preview.png)
+The site at [sierraspaceagency.com](https://sierraspaceagency.com). Built with Next.js and hosted on Vercel.
 
-#### Dev
-* Check out the `dev` branch
-Do not use master- it is a build-only branch
+## Run it
 
-#### Deploy
-* npm run build
-* npm run deploy
+```bash
+npm install
+npm run dev
+```
 
-The build will bundle up all the assets into a kind of ugly output, and put it directly on master. It is deployed. But note: sometimes GitHub hiccups and loses track of the custom domain. Always verify https://sierraspaceagency.com and make sure the repo settings are pointed to that url. 
+Then open http://localhost:3000. Edits show up as you save.
 
+## Change it
+
+| To change | Edit |
+|---|---|
+| Words, people, clients, contact email | `content/site.ts` |
+| A section's layout or style | `components/` (one `.tsx` and one `.css` per section) |
+| Page title, link preview, fonts | `app/layout.tsx` |
+| Images | `public/people`, `public/clients`, `public/scene` |
+
+## Deploy it
+
+Vercel builds every push.
+
+- Push a branch and Vercel gives it a preview link.
+- Merge to `main` and the live site updates.
+
+There is nothing to run by hand and no DNS or HTTPS step.

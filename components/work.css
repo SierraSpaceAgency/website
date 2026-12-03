@@ -1,6 +1,6 @@
 .WorkPage {
   width: 100%;
-  background-color: #1C1B1F;
+  background-color: #1c1b1f;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -15,8 +15,8 @@
 }
 
 .WorkPageTitle {
-  color: #FFFFFF;
-  font-family: 'Montserrat';
+  color: #ffffff;
+  font-family: var(--font-montserrat);
   font-size: 40px;
   font-weight: 900;
   margin-bottom: 40px;
@@ -24,7 +24,7 @@
 }
 
 .WorkPageText {
-  color: #FFFFFF;
+  color: #ffffff;
   font-size: 20px;
   text-align: center;
 }
@@ -45,7 +45,7 @@
 /* MOBILE LAYOUT */
 @media (max-width: 1023px) {
   .WorkPageTitle {
-    color: #FFFFFF;
+    color: #ffffff;
     font-size: 30px;
     font-weight: 900;
     margin-bottom: 40px;
@@ -53,7 +53,7 @@
   }
 
   .WorkPageText {
-    color: #FFFFFF;
+    color: #ffffff;
     font-size: 18px;
   }
 

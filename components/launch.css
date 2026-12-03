@@ -4,7 +4,7 @@
   display: flex;
   flex-direction: column;
   background-color: #000000;
-  background-image: url('../images/star-background.png');
+  background-image: url("/scene/star-background.png");
   position: relative;
   overflow: hidden;
 }
@@ -28,7 +28,7 @@
 .LaunchPageMainContentTitle {
   margin: 0;
   font-size: 24px;
-  color: #FFFFFF;
+  color: #ffffff;
   margin-top: 130px;
   text-shadow: 0 1px 1px #000000;
   text-align: center;
@@ -38,8 +38,8 @@
 .LaunchPageMainContentText {
   margin: 0;
   font-size: 80px;
-  font-family: 'Montserrat', 'sans-serif';
-  color: #FFFFFF;
+  font-family: var(--font-montserrat), sans-serif;
+  color: #ffffff;
   margin-top: 100px;
   text-align: center;
   font-weight: 900;
@@ -62,13 +62,6 @@
   transition: opacity 0.3s ease-in;
 }
 
-.LaunchPageDecorationFooter {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  right: 0;
-}
-
 .LaunchPageMountainRange {
   position: absolute;
   bottom: -100px;
@@ -80,7 +73,6 @@
 }
 
 .ContentScroller {
-  align-self: baseline;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -89,20 +81,20 @@
   z-index: 1;
   margin-top: 80px;
   padding: 20px;
-  transition: background-color .18s ease-out;
+  transition: background-color 0.18s ease-out;
   border-radius: 10%;
-  background-color: #FFFFFF10;
+  background-color: #ffffff10;
 }
 
 .ContentScroller:hover {
-  background-color: #FFFFFF24;
+  background-color: #ffffff24;
 }
 
 .ContentScrollerTitle {
-  font-family: 'Montserrat', Helvetica, Arial, san-serif;
+  font-family: var(--font-montserrat), Helvetica, Arial, sans-serif;
   font-weight: 500;
   font-size: 13px;
-  color: #FFFFFF;
+  color: #ffffff;
   text-align: center;
   margin: 0;
   padding: 0;
@@ -122,9 +114,9 @@
   border-radius: 12px;
   padding: 16px 24px;
   font-size: 14px;
-  color: #FFFFFF;
+  color: #ffffff;
   text-align: center;
-  font-family: 'Montserrat', Helvetica, Arial, sans-serif;
+  font-family: var(--font-montserrat), Helvetica, Arial, sans-serif;
   font-weight: 400;
   z-index: 10;
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
@@ -139,7 +131,7 @@
 }
 
 .LaunchedEmailLink {
-  color: #87CEEB;
+  color: #87ceeb;
   cursor: pointer;
   transition: color 0.2s ease;
   text-decoration: underline;
@@ -147,7 +139,7 @@
 }
 
 .LaunchedEmailLink:hover {
-  color: #B0E0E6;
+  color: #b0e0e6;
   text-decoration-color: rgba(176, 224, 230, 0.7);
 }
 
@@ -185,7 +177,7 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.3);
-  color: #FFFFFF;
+  color: #ffffff;
   padding: 6px 10px;
   border-radius: 6px;
   font-size: 11px;
@@ -196,6 +188,39 @@
   pointer-events: none;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
   margin-bottom: 4px;
+}
+
+/* The rocket and its tower sit at the bottom of the whole page. */
+.RocketBoosterImage {
+  visibility: visible;
+  position: absolute;
+  bottom: 0px;
+  left: 10%;
+}
+
+.RocketImage,
+.RocketImageLaunch {
+  visibility: visible;
+  position: absolute;
+  bottom: 120px;
+  left: calc(10% - 15px);
+}
+
+.RocketImage.hidden,
+.RocketImageLaunch.hidden {
+  visibility: hidden;
+}
+
+.animate-blast-off {
+  display: block;
+  position: fixed;
+  animation: blast-off 1.1s linear;
+}
+
+@keyframes blast-off {
+  100% {
+    bottom: 110vh;
+  }
 }
 
 @keyframes fadeInUp {
@@ -233,7 +258,8 @@
     opacity: 0;
     transform: translateX(-50%) translateY(5px);
   }
-  10%, 85% {
+  10%,
+  85% {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
   }
@@ -246,13 +272,7 @@
 /* MOBILE LAYOUT */
 @media (max-width: 1023px) {
   .LaunchPageMountainRange {
-    position: absolute;
     bottom: 0;
-    left: 0;
-    right: 0;
-    width: 100%;
-    height: auto;
-    z-index: 0;
   }
 
   .LaunchPageMainContentTitle {
@@ -262,22 +282,6 @@
   .LaunchPageMainContentText {
     font-size: 64px;
     margin-top: 84px;
-  }
-
-  .LaunchPageMainContentText.countdown-active {
-    animation: countdownFade 1.4s ease-in-out;
-  }
-
-  .launch-sequence-hidden {
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease-out;
-  }
-
-  .launch-sequence-visible {
-    opacity: 1;
-    pointer-events: auto;
-    transition: opacity 0.3s ease-in;
   }
 
   .LaunchedEmail {
@@ -298,7 +302,12 @@
     padding: 3px;
     margin-left: 4px;
   }
-  
+
+  .RocketBoosterImage,
+  .RocketImage,
+  .RocketImageLaunch {
+    visibility: hidden;
+  }
 }
 
 /* Extra small mobile screens */
