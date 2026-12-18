@@ -1,66 +1,37 @@
-"use client";
-
-import { useSyncExternalStore } from "react";
-import Image from "next/image";
-import Slider, { type Settings } from "react-slick";
+import { Fragment } from "react";
+import Reveal from "@/components/Reveal";
+import Stars from "@/components/Stars";
+import WorkCards from "@/components/WorkCards";
 import { work } from "@/content/site";
-import "slick-carousel/slick/slick.css";
 import "./work.css";
 
-const settings: Settings = {
-  arrows: false,
-  autoplay: true,
-  autoplaySpeed: 1500,
-  infinite: true,
-  speed: 1000,
-  slidesToScroll: 1,
-  pauseOnHover: true,
-};
-
-// How many logos show at once: 2 on phones, 3 on tablets, 4 on desktop.
-// react-slick's own `responsive` option ignores the width the page loads at,
-// so the count is worked out here instead.
-function logosForWidth() {
-  if (window.innerWidth <= 600) return 2;
-  if (window.innerWidth <= 1024) return 3;
-  return 4;
-}
-
-function onResize(callback: () => void) {
-  window.addEventListener("resize", callback);
-  return () => window.removeEventListener("resize", callback);
-}
-
 export default function Work() {
-  const slidesToShow = useSyncExternalStore(onResize, logosForWidth, () => 4);
-
   return (
-    <section className="WorkPage">
-      <div className="WorkPageTextContent">
-        <div className="WorkPageTitle TitleText">{work.title}</div>
-        <p className="WorkPageText">
-          {work.text.map((line, index) => (
-            <span key={line}>
-              {index > 0 && <br />}
-              {line}
-            </span>
+    <section id="work" className="work" aria-labelledby="work-title">
+      <Stars className="work-stars" count={90} seed={23} />
+      <div className="wrap">
+        <Reveal as="header" className="work-head">
+          <p className="eyebrow">
+            <b>01</b> {work.label}
+          </p>
+          <h2 id="work-title" className="work-title">
+            {work.title}
+          </h2>
+        </Reveal>
+
+        <Reveal as="p" className="work-statement">
+          {/* A hyphenated word stays whole when the line wraps. */}
+          {work.statement.split(" ").map((word, i) => (
+            <Fragment key={i}>
+              {i ? " " : null}
+              {word.includes("-") ? <span className="work-whole">{word}</span> : word}
+            </Fragment>
           ))}
-        </p>
-      </div>
-      <div className="WorkPageCarouselContainer">
-        <Slider {...settings} slidesToShow={slidesToShow}>
-          {work.clients.map((client) => (
-            <div className="WorkPageCarouselItem" key={client}>
-              <Image
-                className="WorkPageCarouselImage"
-                src={`/clients/${client}.png`}
-                alt=""
-                width={200}
-                height={200}
-              />
-            </div>
-          ))}
-        </Slider>
+        </Reveal>
+
+        <Reveal>
+          <WorkCards />
+        </Reveal>
       </div>
     </section>
   );

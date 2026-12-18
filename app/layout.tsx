@@ -7,13 +7,19 @@ import "./globals.css";
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "900"],
+  weight: ["300", "400", "500", "600"],
 });
 
 const hkGrotesk = localFont({
   variable: "--font-hk-grotesk",
-  src: "./fonts/HKGrotesk-Regular.otf",
+  src: [
+    { path: "./fonts/HKGrotesk-Light.otf", weight: "300", style: "normal" },
+    { path: "./fonts/HKGrotesk-Regular.otf", weight: "400", style: "normal" },
+    { path: "./fonts/HKGrotesk-Medium.otf", weight: "500", style: "normal" },
+  ],
 });
+
+const preview = { url: "/scene/preview.jpg", width: 1200, height: 630, alt: site.name };
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -25,12 +31,18 @@ export const metadata: Metadata = {
     title: site.name,
     description: site.description,
     url: site.url,
-    images: "/scene/faded-sierra-mountains.png",
+    images: [preview],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.name,
+    description: site.description,
+    images: [preview],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#1d1b21",
 };
 
 const organization = {
@@ -39,7 +51,8 @@ const organization = {
   name: site.name,
   description: site.description,
   url: site.url,
-  logo: `${site.url}/scene/faded-sierra-mountains.png`,
+  email: site.email,
+  logo: `${site.url}${preview.url}`,
   address: {
     "@type": "PostalAddress",
     addressLocality: "Lake Tahoe",

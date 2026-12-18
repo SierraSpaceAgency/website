@@ -1,0 +1,193 @@
+/* The first screen: the valley at dawn. It stays in place while the page
+   scrolls, the day fades over it, and the night sections rise to cover it. */
+.hero {
+  --scene-h: max(52vw, clamp(60svh, 45svh + 40vw, 100svh));
+  --focus: 0.5;
+  --dusk: 0;
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 100svh;
+  min-height: 420px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--floor);
+}
+
+/* On tall screens look a little right of centre, at the peak and the lone tree. */
+@media (max-aspect-ratio: 3/4) {
+  .hero {
+    --scene-h: clamp(60svh, 70svh + 40vw, 92svh);
+    --focus: 0.5925;
+  }
+}
+
+.hero.is-away {
+  visibility: hidden;
+}
+
+.hero-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    #ffc0c7 0,
+    #ffc5c9 calc(100% - var(--scene-h)),
+    #ffd8d6 calc(100% - var(--scene-h) * 0.8),
+    #ffe3d8 calc(100% - var(--scene-h) * 0.65),
+    #ffeada calc(100% - var(--scene-h) * 0.53),
+    #ffeada 100%
+  );
+}
+
+.hero-sky-dusk {
+  opacity: var(--dusk);
+  background: linear-gradient(
+    to bottom,
+    #17173a 0,
+    #24245a calc(100% - var(--scene-h) * 0.86),
+    #4d417f calc(100% - var(--scene-h) * 0.72),
+    #9a5f8c calc(100% - var(--scene-h) * 0.61),
+    #e98f80 calc(100% - var(--scene-h) * 0.53),
+    #ffc592 calc(100% - var(--scene-h) * 0.46),
+    #ffc592 100%
+  );
+}
+
+/* The stars wait out of sight until the light starts to go. */
+.hero:not(.is-dusk) .hero-stars {
+  visibility: hidden;
+}
+
+.hero-stars {
+  opacity: calc((var(--dusk) - 0.4) * 1.7);
+  mask-image: linear-gradient(to bottom, #000 0, #000 18%, transparent 52%);
+}
+
+/* The valley itself: one canvas, the size of the screen. It fades in and
+   settles into place once its pictures have loaded. */
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(1.04);
+  transform-origin: 50% 70%;
+  transition:
+    opacity 1.2s var(--ease),
+    transform 2.6s var(--ease);
+  pointer-events: none;
+}
+
+.hero.is-ready .hero-canvas {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes hero-arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The quiet line along the bottom. */
+.hero-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 16px;
+  padding: 0 clamp(20px, 3vw, 44px) clamp(18px, 2.6vw, 32px);
+  color: rgba(226, 229, 248, 0.86);
+  font-family: var(--display);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: calc(1 - var(--dusk) * 2.4);
+  animation: hero-arrive 1.6s var(--ease) 0.9s backwards;
+}
+
+.hero-line {
+  padding-bottom: 2px;
+  white-space: nowrap;
+}
+
+.hero-cue {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 6px 10px 0;
+  font-size: 0.6875rem;
+  text-decoration: none;
+}
+
+.hero-cue span {
+  padding-left: 0.22em;
+}
+
+.hero-cue i {
+  position: relative;
+  width: 1px;
+  height: 34px;
+  overflow: hidden;
+  background: rgba(222, 225, 246, 0.25);
+}
+
+.hero-cue i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(240, 242, 255, 0.95);
+  animation: hero-cue 2.4s var(--ease) infinite;
+}
+
+@keyframes hero-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  55%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* On a phone the line sits in the middle, over the cue. */
+@media (max-width: 640px) {
+  .hero-foot {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 14px;
+    font-size: 0.6875rem;
+    letter-spacing: 0.2em;
+  }
+
+  .hero-line {
+    padding-left: 0.2em;
+  }
+
+  .hero-cue span {
+    display: none;
+  }
+
+  .hero-cue i {
+    height: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-foot,
+  .hero-cue i::after {
+    animation: none;
+  }
+
+  .hero-canvas {
+    transform: none;
+    transition: none;
+  }
+}

@@ -1,86 +1,104 @@
-.PeoplePage {
+.people {
+  position: relative;
+  padding: clamp(70px, 8vw, 120px) 0 clamp(30px, 4vw, 60px);
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  column-gap: clamp(32px, 6vw, 110px);
+  row-gap: clamp(20px, 2.4vw, 32px);
+  align-items: end;
+}
+
+.section-head .eyebrow {
+  grid-column: 1 / -1;
+}
+
+.section-head .lede {
+  max-width: 30em;
+  padding-bottom: 0.35em;
+}
+
+.people-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(28px, 3.4vw, 56px) clamp(16px, 2vw, 32px);
+  margin-top: clamp(56px, 7vw, 110px);
+}
+
+/* Each portrait is a small window of daylight in the dusk. */
+.person-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: clamp(10px, 1vw, 16px);
+  background: #7cc3ea;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.14) inset,
+    0 30px 60px -30px rgba(4, 5, 20, 0.9);
+}
+
+.person-photo img {
   width: 100%;
-  background-color: #1c1b1f;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  transform: scale(1.06);
+  transition: transform 1.2s var(--ease);
+}
+
+.person:hover .person-photo img {
+  transform: scale(1.1);
+}
+
+.person figcaption {
   display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-  padding: 0 60px;
-  align-items: center;
-}
-
-.PeoplePageTextContent {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: 60px;
-}
-
-.PeoplePageTitle {
-  color: #ffffff;
-  font-family: var(--font-montserrat);
-  font-size: 40px;
-  font-weight: 900;
-  margin: 0;
-  margin-bottom: 40px;
-  text-align: center;
-}
-
-.PeoplePageText {
-  color: #ffffff;
-  font-size: 20px;
-  text-align: center;
-}
-
-.PeopleList {
-  display: flex;
-  flex-direction: row;
   align-items: baseline;
-  justify-content: center;
-  flex-wrap: wrap;
-  width: 80%;
-  padding: 0;
-  max-width: 800px;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
 }
 
-.Person {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  margin: 20px 20px;
-}
-
-.PersonImage {
-  width: 150px;
-  height: 150px;
-}
-
-.PersonName {
-  color: #ffffff;
-  font-size: 20px;
-  text-align: center;
-  margin-top: 10px;
+.person-name {
+  font-family: var(--display);
+  font-size: clamp(1.0625rem, 0.9rem + 0.5vw, 1.375rem);
   font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
-.PersonTitle {
-  font-weight: 700;
-  font-size: 11px;
-  color: #ababab;
-  text-align: center;
-  margin-top: 4px;
+.person-role {
+  font-family: var(--display);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
+  color: var(--ink-mute);
 }
 
-/* MOBILE LAYOUT */
-@media (max-width: 1023px) {
-  .PeoplePageTitle {
-    font-size: 30px;
+@media (max-width: 1000px) {
+  .section-head {
+    grid-template-columns: 1fr;
   }
+}
 
-  .PeoplePageText {
-    color: #ffffff;
-    font-size: 18px;
+@media (max-width: 860px) {
+  .people-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .person figcaption {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .person-photo img {
+    transition: none;
   }
 }

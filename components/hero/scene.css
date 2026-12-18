@@ -1,0 +1,59 @@
+/* The valley. Everything inside is placed on a 2000 x 1000 grid and the whole
+   grid is sized from --scene-h, so the art keeps its shape on any screen. */
+.scene {
+  position: absolute;
+  left: calc(50% - var(--scene-h) * 2 * var(--focus, 0.5));
+  bottom: min(0px, (100% - var(--scene-h)) * 0.6);
+  width: calc(var(--scene-h) * 2);
+  height: var(--scene-h);
+  pointer-events: none;
+  user-select: none;
+}
+
+.scene-group {
+  position: absolute;
+  inset: 0;
+}
+
+.layer {
+  position: absolute;
+  left: 0;
+  display: block;
+  width: 100%;
+}
+
+.layer img {
+  width: 100%;
+  height: auto;
+}
+
+.scene-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* The light behind the ridge. */
+.scene-glow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Keeps the bottom edge dark when the front layers lift. */
+.scene-ground {
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  top: calc(100% - 1px);
+  height: 40%;
+  background: var(--floor);
+}
+
+/* Where the hero keeps the pictures its canvas paints from. */
+.scene-sources {
+  visibility: hidden;
+}
