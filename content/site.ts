@@ -44,7 +44,7 @@ export const work = {
     { name: "CNN", text: "Design and architecture of the flagship app", icon: "CNN" },
     { name: "Amazon", text: "Design exploration for customer service", icon: "Amazon" },
     { name: "Prosper", text: "Design and implementation of a financial product suite", icon: "Prosper" },
-    { name: "Mission Law", text: "Design and implementation of a legal services app", icon: "" },
+    { name: "Mission Law", text: "Design and implementation of a legal services app", icon: "MissionLaw" },
   ],
   // The last card: a cluster of app icons. Each name matches a file in public/clients.
   more: {
